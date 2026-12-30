@@ -1,40 +1,32 @@
+//dimension of the alignment column 90 degree legs
+ad=10;	
+//height of the alignment column, includes height of the base	
+ah=30;		
+//height of the base
+bh=5;
+// offset of the alignment column to make the 90 degree ledges		
+margin=2;	
+//inset of the corner glue-avoidance indent
+inset=1.5;	
 
-module cutter45() {
-	translate([0,0,1]) 
-		rotate([0,0,-22.5]) 
-			translate([-1,0,0])
-				cube([4,2,3]);
-	translate([0,0,1]) 
-		rotate([0,0,22.5]) 
-			translate([-3,0,0]) 
-				cube([4,2,3]);
 
-}
+module alignment_column(d=10, h=50, i=1) {
+	x=d*cos(45);
+	y=d*sin(45);
 
-module block() {
+	pts = [
+		[0,0],
+		[0,d],
+		[x,y],
+		[d,0]
+	];
+
 	difference() {
-		#cube([2,2,3.5]);
-		//translate([0,0,-0.25]) rotate([0,0,0]) #cube([1,3,3]);
-		translate([-0.7,-0.5,1]) cube([1,3,3]);
-		translate([-0.5,-0.7,1]) cube([3,1,3]);
+		linear_extrude(h) polygon(pts);
+		cylinder(d=i, h=h*2, $fn=90);
+		translate([x,y,0]) cylinder(d=i, h=h*2, $fn=90);
 	}
 }
 
-module template() {
-	ofst=1.25;
-	difference() {
-		translate([-0.25,-0.25,0])
-			block();
-
-		translate([ofst,ofst,0]) rotate([0,0,-45]) cutter45();
-		translate([0.125,0.125,1]) cylinder(d=0.25, h=4, $fn=90);
-		translate([1.2,1.2,1]) cylinder(d=0.25, h=4, $fn=90);
-	}
-}
-
-scale(25.4)
-//difference() {
-	template();
-//	translate([0.1,0.1,-0.1]) scale([0.85,0.85,0.85]) template();
-	//rotate([0,0,45]) #cube([6,6,6]);
-//}
+translate([margin,margin,0]) alignment_column(d=ad, h=ah, i=inset);
+cube([ad+margin, ad+margin, bh]);
