@@ -1,13 +1,13 @@
-//dimension of the alignment column 90 degree legs
-ad=10;	
-//height of the alignment column, includes height of the base	
-ah=30;		
-//height of the base
-bh=5;
-// offset of the alignment column to make the 90 degree ledges		
-margin=2;	
-//inset of the corner glue-avoidance indent
-inset=1.5;	
+//dimension of the alignment column 90 degree legs, mm
+aligment_col_90deg_leg=43;	
+//height of the alignment column, includes height of the base, mm
+alignment_col_height=86;		
+//height of the base, mm
+base_height=26;
+// offset of the alignment column to make the 90 degree ledges, mm		
+margin=8;	
+//diameter of the corner glue-avoidance indent, mm
+inset_diameter=5;	
 
 
 module alignment_column(d=10, h=50, i=1) {
@@ -28,5 +28,17 @@ module alignment_column(d=10, h=50, i=1) {
 	}
 }
 
-translate([margin,margin,0]) alignment_column(d=ad, h=ah, i=inset);
-cube([ad+margin, ad+margin, bh]);
+union() {
+	translate([margin,margin,0]) 
+		alignment_column(
+			d=aligment_col_90deg_leg, 
+			h=alignment_col_height, 
+			i=inset_diameter
+		);
+	cube([	aligment_col_90deg_leg+margin, 
+			aligment_col_90deg_leg+margin, 
+			base_height
+		]);
+}
+		
+		
